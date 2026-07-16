@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --ct-ink: #14120f;
+  --ct-muted: #6b6560;
+  --ct-orange: #ff7a3d;
+  --ct-orange-deep: #e85d1c;
+  --ct-cream: #fff8f3;
+  --ct-card: rgba(255, 255, 255, 0.88);
+  --ct-border: rgba(20, 18, 15, 0.08);
+  --ct-success: #1f7a4d;
+  --ct-success-bg: #e8f7ef;
+  --ct-danger: #d64545;
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit);
+  --font-mono: var(--font-jetbrains);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ct-ink);
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse 70% 55% at 70% 45%, rgba(255, 140, 70, 0.35), transparent 60%),
+    linear-gradient(135deg, #ffffff 0%, #fff4ec 38%, #ffb078 72%, #ff7a3d 100%);
+  background-attachment: fixed;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
